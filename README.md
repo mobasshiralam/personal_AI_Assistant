@@ -11,8 +11,9 @@
 
 ## Deployment
 - Deploy on Vercel using the included `vercel.json`.
-- Set `DATABASE_URL` in Vercel to a managed database connection string for production.
-- Local SQLite is only for development.
+- In production, set `DATABASE_URL` in Vercel to a managed database connection string.
+- If `DATABASE_URL` is not set on Vercel, the app falls back to ephemeral SQLite at `/tmp/assistant.db`.
+- Ephemeral SQLite is not persistent across serverless restarts.
 
 ## Environment
 - Add `.env` with optional values such as:
